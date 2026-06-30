@@ -267,6 +267,18 @@ button {
   font-size: 13px
 }
 
+label.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center
+}
+
 .primary-btn {
   height: 36px;
   padding: 0 14px;

@@ -72,7 +72,13 @@ function renderIngredients() {
     <div class="card">
       <div class="card-head">
         <div><h3>Ingredient Selection</h3><p>HDPE slurry process · 6 components</p></div>
-        <button class="ghost-btn">+ Add</button>
+        <div class="card-actions">
+          <label class="ghost-btn upload-excel-btn">
+            Upload Excel
+            <input type="file" accept=".xlsx,.xls" hidden />
+          </label>
+          <button class="ghost-btn">+ Add</button>
+        </div>
       </div>
       <div class="ing-search"><input placeholder="Search chemical library (12,481 entries)…"/></div>
       <div class="ing-list">
