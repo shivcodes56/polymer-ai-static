@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolymerAI — Formulation Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+ <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">⚗</div>
+        <div>
+          <div class="brand-name">Polymer<span class="accent">AI</span></div>
+          <div class="brand-sub">Reliance R&amp;D</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-title">Workspace</div>
+        <button class="nav-item">Overview</button>
+        <button class="nav-item active">Formulation Studio</button>
+        <button class="nav-item">Recommendations</button>
+        <button class="nav-item">Analytics</button>
+        <button class="nav-item">Comparisons</button>
+        <button class="nav-item">Reports</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item">Settings</button>
+        <button class="nav-item">Documentation</button>
+        <div class="user-chip">
+          <div class="avatar">AK</div>
+          <div>
+            <div class="user-name">Dr. A. Kulkarni</div>
+            <div class="user-role">Senior Formulator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="crumbs">Projects / Polyolefin Catalyst Optimization</div>
+          <h1>Formulation Studio</h1>
+        </div>
+        <div class="search">
+          <input placeholder="Search ingredients, runs, formulations…" />
+          <kbd>⌘K</kbd>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn">🔔</button>
+          <button class="ghost-btn">Plant: Jamnagar-3 ▾</button>
+          <button class="primary-btn">+ New Run</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- Two-column row -->
+        <div class="grid-2">
+          <div id="ingredientCard"></div>
+          <div id="constraintsCard"></div>
+        </div>
+
+        <!-- Candidates + Performance -->
+        <div class="grid-2">
+          <div id="candidatesCard"></div>
+          <div id="performanceCard"></div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Predicted vs. Actual Yield</h3>
+                <p>Last 30 days · model v4.2</p>
+              </div>
+            </div>
+            <canvas id="areaChart" height="240"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Property Trade-offs</h3>
+                <p>Radar across 5 KPIs</p>
+              </div>
+            </div>
+            <canvas id="radarChart" height="240"></canvas>
+          </div>
+        </div>
+
+        <!-- Comparison -->
+        <div id="comparisonCard"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const flaskData={
+      temperature:120,
+      pressure:50
+    };
+  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
